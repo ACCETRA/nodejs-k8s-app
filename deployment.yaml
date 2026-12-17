@@ -20,6 +20,14 @@ spec:
         image: YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/nodejs-k8s-app:latest
         ports:
         - containerPort: 3000
+        readinessProbe:
+          httpGet: { path: /health, port: 3000 }
+          initialDelaySeconds: 2
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: { path: /health, port: 3000 }
+          initialDelaySeconds: 10
+          periodSeconds: 15
         resources:
           requests:
             memory: "64Mi"

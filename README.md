@@ -11,6 +11,7 @@ A simple Node.js web application containerized with Docker and deployed on Kuber
 ```
 nodejs-k8s-app/
 ├── app.js              # Main Node.js application
+├── test/app.test.js    # HTTP tests for / and /health
 ├── package.json        # Node dependencies
 ├── Dockerfile          # Docker image definition
 ├── .dockerignore       # Docker build exclusions
@@ -24,6 +25,11 @@ nodejs-k8s-app/
 npm install
 node app.js
 # Visit http://localhost:3000
+```
+
+## Tests
+```bash
+npm test
 ```
 
 ## Docker Build & Run
@@ -45,6 +51,9 @@ kubectl get services
 
 ## ⚠️ Before Deploying
 Edit `deployment.yaml` and replace `YOUR_ACCOUNT_ID` with your actual AWS Account ID.
+
+The deployment has readiness and liveness probes on `/health`, so Kubernetes only
+sends traffic to a pod once the app answers, and restarts it if it stops.
 
 ## Endpoints
 | Endpoint | Description |

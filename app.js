@@ -1,7 +1,7 @@
 const express = require('express');
 const os = require('os');
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 let visitorCount = 0;
 
@@ -63,6 +63,10 @@ app.get('/health', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`App running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`App running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
